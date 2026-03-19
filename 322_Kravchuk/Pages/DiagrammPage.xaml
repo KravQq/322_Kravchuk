@@ -1,0 +1,75 @@
+﻿<Page x:Class="_322_Kravchuk.Pages.DiagrammPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="DiagrammPage"
+      Background="{StaticResource MainBackgroundBrush}"
+      Loaded="Page_Loaded">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="0"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="5"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <WrapPanel HorizontalAlignment="Center">
+
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="Пользователь:" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,10,0"/>
+                    <ComboBox x:Name="UserComboBox"
+                              Width="200"
+                              DisplayMemberPath="FIO"
+                              SelectedValuePath="Id"
+                              SelectionChanged="ComboBox_SelectionChanged"
+                              ToolTip="Выберите пользователя для отображения расходов"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="Тип диаграммы:" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,10,0"/>
+                    <ComboBox x:Name="ChartTypeComboBox"
+                              Width="200"
+                              SelectionChanged="ComboBox_SelectionChanged"
+                              ToolTip="Выберите тип визуализации"/>
+                </StackPanel>
+
+                <Button x:Name="RefreshButton"
+                        Content="🔄 Обновить"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Width="120"
+                        Margin="10,0"
+                        Click="RefreshButton_Click"
+                        ToolTip="Обновить данные диаграммы"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Заглушка для диаграммы -->
+        <Border Grid.Row="1"
+                Background="{StaticResource SecondaryBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="5"
+                Padding="15">
+            <TextBlock Text="Диаграмма будет добавлена после установки необходимых компонентов"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Page>
